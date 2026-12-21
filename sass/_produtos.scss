@@ -1,0 +1,34 @@
+@use "variaveis" as v;
+
+section {
+  padding: 7 * v.$espaco 0;
+}
+
+.products {
+  margin-top: 5 * v.$espaco;
+  display: grid;
+  grid-template-columns: repeat(3, 32.66%);
+  column-gap: 1%;
+  row-gap: 4%;
+  width: 100%;
+}
+
+.product-item img {
+  width: 100%;
+  border-radius: 2 * v.$espaco;
+}
+
+.product-button {
+  display: block;
+  background-color: v.$verde;
+  color: v.$branco;
+  text-align: center;
+  padding: v.$espaco 0;
+  border-radius: v.$espaco;
+  margin-top: v.$espaco;
+  text-decoration: none;
+
+  &:hover {
+    background-color: v.$verde-hover;
+  }
+}

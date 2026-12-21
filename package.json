@@ -1,0 +1,11 @@
+{
+  "name": "exercicio-sass",
+  "private": true,
+  "scripts": {
+    "build": "sass --no-source-map sass/main.scss styles.css",
+    "watch": "sass --watch --no-source-map sass/main.scss:styles.css"
+  },
+  "devDependencies": {
+    "sass": "1.89.2"
+  }
+}
