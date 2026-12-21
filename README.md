@@ -1,13 +1,26 @@
-# EBAC • Módulo 15 — Sass
+# Âmbar — Exercício de Gulp do módulo 16
 
-Conversão do catálogo de produtos para SCSS. O HTML original carrega o arquivo compilado `styles.css`.
+A galeria usa as seis imagens da EBAC. Abra `index.html` para filtrar as obras e ampliar cada imagem. Os arquivos compilados estão em `dist/`.
 
-## Como executar
+## Como reproduzir
 
-Com Node.js e npm instalados, rode `npm ci` e depois `npm run build`. Abra `index.html` no navegador. Para recompilar a cada edição, use `npm run watch`.
+Use Node.js 22 ou superior. Na raiz do projeto, execute:
 
-## Organização
+```sh
+npm ci
+npm test
+```
 
-O arquivo `sass/main.scss` carrega os módulos com `@use`. O módulo `_variaveis.scss` centraliza cores, fonte, espaçamentos e larguras. Os demais módulos cuidam dos estilos gerais, do cabeçalho, dos produtos e das regras responsivas.
+O teste executa a compilação, compara o CSS gerado com o Sass, verifica a redução do JavaScript e confere formato, dimensões e tamanho das seis imagens.
 
-A grade mostra três produtos por linha a partir de 1024 px, dois entre 768 e 1023 px e um até 767 px. As imagens e a fonte usam os endereços externos do material de apoio.
+## Tarefas do gulpfile.js
+
+Execute `npm run build` para processar tudo em paralelo ou `npm run watch` para também acompanhar alterações em `src/`.
+
+| Comando individual | Transformação | Destino |
+| --- | --- | --- |
+| `npx gulp estilos` | Compila SCSS com gulp-sass e Dart Sass | dist/css |
+| `npx gulp imagens` | Comprime JPEG e PNG com Sharp sem redimensionar | dist/images |
+| `npx gulp scripts` | Minifica JavaScript com gulp-terser | dist/js |
+
+Os originais permanecem em `src/`. A execução de referência reduziu o conjunto de imagens de 1.956.175 para 1.044.228 bytes.

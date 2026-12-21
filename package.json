@@ -1,11 +1,20 @@
 {
-  "name": "exercicio-sass",
+  "name": "exercicio-gulp",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "sass --no-source-map sass/main.scss styles.css",
-    "watch": "sass --watch --no-source-map sass/main.scss:styles.css"
+    "build": "gulp",
+    "watch": "gulp watch",
+    "test": "npm run build && node test.cjs"
+  },
+  "engines": {
+    "node": ">=20.9"
   },
   "devDependencies": {
-    "sass": "1.89.2"
+    "gulp": "^5.0.1",
+    "gulp-sass": "^6.0.1",
+    "gulp-terser": "^2.1.0",
+    "sass": "^1.109.0",
+    "sharp": "^0.34.5"
   }
 }
