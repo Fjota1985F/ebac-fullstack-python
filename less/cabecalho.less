@@ -1,7 +1,5 @@
-@use "variaveis" as v;
-
 header {
-  background-color: v.$azul;
+  background-color: #cores[cabecalho];
   position: sticky;
   top: 0;
   left: 0;
@@ -10,7 +8,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2 * v.$espaco 0;
+    padding: (@espaco * 2) 0;
   }
 }
 
@@ -19,10 +17,10 @@ header {
 
   li {
     font-weight: bold;
-    margin-left: 3 * v.$espaco;
+    margin-left: (@espaco * 3);
 
     a {
-      color: v.$branco;
+      color: #cores[textoClaro];
       text-decoration: none;
     }
   }

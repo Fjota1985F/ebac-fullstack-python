@@ -1,0 +1,32 @@
+section {
+  padding: (@espaco * 7) 0;
+}
+
+.products {
+  margin-top: (@espaco * 5);
+  display: grid;
+  grid-template-columns: repeat(3, 32.66%);
+  column-gap: 1%;
+  row-gap: 4%;
+  width: 100%;
+}
+
+.product-item img {
+  width: 100%;
+  border-radius: (@espaco * 2);
+}
+
+.product-button {
+  display: block;
+  background-color: #cores[botao];
+  color: #cores[textoClaro];
+  text-align: center;
+  padding: @espaco 0;
+  border-radius: @espaco;
+  margin-top: @espaco;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #cores[botaoHover];
+  }
+}

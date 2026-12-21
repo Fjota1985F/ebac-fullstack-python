@@ -1,13 +1,22 @@
-# EBAC • Módulo 15 — Sass
+# Catálogo de produtos — EBAC, módulo 17
 
-Conversão do catálogo de produtos para SCSS. O HTML original carrega o arquivo compilado `styles.css`.
+Abra `index.html` no navegador para visualizar a página com o CSS compilado. As imagens de exemplo de 120 × 70 e 180 × 180 usam arquivos SVG locais.
 
-## Como executar
+## Compilação
 
-Com Node.js e npm instalados, rode `npm ci` e depois `npm run build`. Abra `index.html` no navegador. Para recompilar a cada edição, use `npm run watch`.
+Com Node.js e npm instalados, execute na raiz do projeto:
 
-## Organização
+```sh
+npm ci
+npm run build
+```
 
-O arquivo `sass/main.scss` carrega os módulos com `@use`. O módulo `_variaveis.scss` centraliza cores, fonte, espaçamentos e larguras. Os demais módulos cuidam dos estilos gerais, do cabeçalho, dos produtos e das regras responsivas.
+O comando `lessc less/main.less styles.css` recompila a folha de estilos. Para alterar a aparência do catálogo, edite os arquivos em `less/`.
 
-A grade mostra três produtos por linha a partir de 1024 px, dois entre 768 e 1023 px e um até 767 px. As imagens e a fonte usam os endereços externos do material de apoio.
+## Organização do LESS
+
+- `main.less` importa os demais arquivos na ordem de aplicação dos estilos.
+- `variaveis.less` define fonte, largura e espaçamentos. O escaping `~"screen and (max-width: 767px)"` produz uma consulta de mídia sem aspas.
+- `mapas.less` reúne a paleta no mapa `#cores()`. O botão usa `#cores[botao]` e muda para `#cores[botaoHover]` ao passar o mouse.
+- `base.less`, `cabecalho.less` e `produtos.less` agrupam os estilos por componente.
+- `responsivo.less` reduz a grade de três para duas colunas até 1023 px e para uma até 767 px.

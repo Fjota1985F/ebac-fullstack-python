@@ -1,6 +1,4 @@
-@use "variaveis" as v;
-
-@media screen and (max-width: v.$tablet) {
+@media @{tablet} {
   .container {
     max-width: 80%;
   }
@@ -11,12 +9,13 @@
   }
 }
 
-@media screen and (max-width: v.$celular) {
+@media @{celular} {
   .products {
     display: block;
   }
 
   .product-item {
-    margin-bottom: 4 * v.$espaco;
+    margin-bottom: (@espaco * 4);
   }
 }
+
