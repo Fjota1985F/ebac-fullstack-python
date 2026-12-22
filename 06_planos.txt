@@ -1,0 +1,19 @@
+Seq Scan on test_indexing  (cost=0.00..8708.00 rows=1 width=8) (actual time=0.103..66.987 rows=1.00 loops=1)
+  Filter: (id = 2)
+  Rows Removed by Filter: 499999
+  Buffers: local read=2458
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.182 ms
+Execution Time: 67.193 ms
+
+Index Scan using test_idx_ebac on test_indexing  (cost=0.42..8.44 rows=1 width=8) (actual time=0.266..0.273 rows=1.00 loops=1)
+  Index Cond: (id = 2)
+  Index Searches: 1
+  Buffers: local read=4
+Planning:
+  Buffers: shared hit=4, local read=1
+Planning Time: 0.302 ms
+Execution Time: 0.325 ms
+
+A consulta retornou a mesma linha. A varredura inicial descartou 499.999 registros. Após criar o índice B-tree, o PostgreSQL localizou o id diretamente. Os tempos de uma execução dependem do ambiente e do cache.

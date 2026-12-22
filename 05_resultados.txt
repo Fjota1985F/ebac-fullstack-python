@@ -1,0 +1,7 @@
+id | name | stock_entries | total_units
+1 | Caderno | 2 | 20
+2 | Caneta | 1 | 15
+3 | Agenda | 0 | 0
+
+all_units
+35
